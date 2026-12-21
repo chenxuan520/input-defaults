@@ -5,12 +5,12 @@
 - 全局默认 + 每个应用覆盖；也可选择保持当前。
 - 在应用切换时执行，输入法已经匹配就跳过。
 - 当前应用内的手动切换保留，下次切回再应用默认。
-- 菜单栏键盘图标 → 设置；配置自动保存到 `~/Library/Application Support/Input Defaults/config.json`。
+- 菜单栏「A＋输入光标」图标 → 设置；配置自动保存到 `~/Library/Application Support/Input Defaults/config.json`。
 - 使用系统公开的 NSWorkspace / Text Input Source API，无第三方依赖。
 
 ## 下载
 
-从 [Releases](https://github.com/chenxuan520/input-defaults/releases) 下载 `Input-Defaults-0.1.1-arm64.zip`，解压后将 `Input Defaults.app` 放入“应用程序”并打开。
+从 [Releases](https://github.com/chenxuan520/input-defaults/releases) 下载 `Input-Defaults-0.1.2-arm64.zip`，解压后将 `Input Defaults.app` 放入“应用程序”并打开。
 
 当前编译包面向 Apple Silicon，使用本地 ad-hoc 签名，尚未进行 Apple 公证。系统若拦截打开，可在“系统设置 → 隐私与安全性”中允许此应用。自动切换本身无需辅助功能或屏幕录制权限。
 

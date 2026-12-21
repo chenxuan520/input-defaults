@@ -29,8 +29,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        let icon = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "Input Defaults")?
-            .withSymbolConfiguration(.init(pointSize: 16, weight: .medium))
+        let icon = NSImage(systemSymbolName: "character.cursor.ibeam", accessibilityDescription: "Input Defaults")?
+            .withSymbolConfiguration(.init(pointSize: 16, weight: .regular))
         icon?.isTemplate = true
         statusItem.button?.image = icon
         statusItem.button?.toolTip = "Input Defaults — 应用默认输入法"
