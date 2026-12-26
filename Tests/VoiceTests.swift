@@ -71,6 +71,16 @@ enum VoiceTests {
         try Data(#"{"provider":"mimo","providerConfig":{}}"#.utf8).write(to: file)
         do { _ = try ASRConfiguration(file: file); fatalError("Wrong provider accepted") }
         catch { }
-        print("PASS: legacy configuration, voice persistence, shortcuts, ASR wire fixtures, errors and config validation")
+        assert(TextInsertion.classify(role: kAXTextFieldRole, subrole: nil) == .element)
+        assert(TextInsertion.classify(role: kAXTextAreaRole, subrole: nil) == .element)
+        assert(TextInsertion.classify(role: kAXComboBoxRole, subrole: nil) == .element)
+        assert(TextInsertion.classify(role: kAXTextFieldRole, subrole: kAXSecureTextFieldSubrole) == nil)
+        assert(TextInsertion.classify(role: nil, subrole: kAXSecureTextFieldSubrole) == nil)
+        assert(TextInsertion.classify(role: nil, subrole: nil) == .application)
+        assert(TextInsertion.classify(role: "AXWebArea", subrole: nil) == .application)
+        assert(TextInsertion.classify(role: kAXGroupRole, subrole: nil) == .application)
+        assert(TextInsertion.classify(role: kAXWindowRole, subrole: nil) == .application)
+
+        print("PASS: legacy configuration, voice persistence, shortcuts, ASR wire fixtures, errors, config validation and insertion target classification")
     }
 }

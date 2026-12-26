@@ -1,6 +1,15 @@
 # Input Defaults
 
-## 当前交付（2026-12-23：0.2.6 release已安装，结束音对齐macOS听写）
+## 当前交付（2026-12-26：0.2.7 release已安装并发布，扩展微信4.x等非标准AX应用自动填入支持）
+
+- 根因：微信 4.2.1（Qt 自绘架构 `xwechat_mac`）默认隐藏内部 macOS Accessibility 控件树，`kAXFocusedUIElementAttribute` 拿不到 `AXTextField/AXTextArea/AXComboBox`，旧版 `TextInsertion.capture()` 强白名单直接返回 `nil` 拒绝自动填入（Electron/Web 富文本 `AXWebArea/AXGroup`、GPU 终端、JetBrains 等同类应用亦然）。
+- 修复（`Sources/TextInsertion.swift`）：改为两级目标追踪 `TargetKind`（`.element` / `.application`）。
+  - 密码框（`kAXSecureTextFieldSubrole`）在 `capture()` 和每次 `paste()` 前均严格拒绝；
+  - 标准文本控件（`AXTextField`/`AXTextArea`/`AXComboBox`）继续保持原 `.element` 精确焦点追踪（`AXObserver` 监听失败时不提前置 `changed = true`，退化由 `isCurrent` 动态校验）；
+  - 无法取得标准文本角色的应用自动降级为 `.application` 前台应用级追踪（保持未切换前台应用即可通过现有剪贴板 + `⌘V` 投递，切走即停），同时为 `element` 属性查询补齐 0.2s AX 超时。
+- 验证：5 组后台回归（`rules-tests`、`voice-tests` 含 `TextInsertion.classify` 全角色/密码框用例、`pasteboard-delivery-tests`、`voice-permission-tests`、`mimo-tests`）全 PASS；本机 `InputFlow Local` 固定签名 release（`0.2.7/build12`）安装完成，`--diagnose-permissions` 返回 `microphone=true / accessibility=true / configurationReady=true / voiceDebugLogging=false`，常驻进程 PID26565，两份配置文件哈希一致；对外 ad-hoc ZIP `InputFlow-0.2.7-arm64.zip` SHA256=`2800ab700c30ff908eec44b589ab5a25204ec1fa0c6d49d8578a015314540dd1`，松散构建产物已注销清理。
+
+## 历史交付（2026-12-23：0.2.6 release已安装，结束音对齐macOS听写）
 
 - 用户确认0.2.5“非常好了，没什么太大问题”，仅要求结束录音提示音对齐Mac自带听写结束音。
 - 当前/目标分支main，保留既有未提交工作；此次只修改VoiceInput已有stopSound资源选择、版本0.2.6/build11及说明。系统现有 `/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Resources/dt-confirm.caf` 对应听写确认/停止；不改开始音、识别、填字、时序。NSSound加载系统文件，资源不存在才回退原Pop，避免支持的系统版本缺资源变无声。

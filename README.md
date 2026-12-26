@@ -24,7 +24,7 @@
 
 语音功能默认关闭。先点击“授权权限…”，取得麦克风和辅助功能两项权限，并填写、保存识别配置，再打开“启用语音输入”。缺少任一权限或必要配置时开关和录音入口不可用；发现权限被撤销时会停止当前操作并关闭语音功能，补齐后可重新启用。火山实时发送音频且不保存录音文件；小米停止后上传，识别或取消后删除临时音频。空闲时不录音，默认最长录音180秒。
 
-自动粘贴适用于支持 ⌘V 的普通输入框，文字会留在系统剪贴板。录音和转写期间切换应用或输入目标、目标不支持焦点检测时，结果保留在内存中，可从菜单“复制上次识别结果”手动粘贴；密码框不会自动填入。原输入法规则与语音输入可分别启停。
+自动粘贴适用于支持 ⌘V 的普通输入框，文字会留在系统剪贴板。支持标准 macOS 文本控件（精确追踪原输入框焦点），并对微信 4.x、Electron / Web 富文本、自绘界面和 GPU 终端等不暴露标准辅助功能输入框的应用自动降级为前台应用级追踪（保持不切应用即可直接上屏）。录音和转写期间切换应用或输入目标时，结果保留在内存中，可从菜单“复制上次识别结果”手动粘贴；密码框不会自动填入。原输入法规则与语音输入可分别启停。
 
 0.2.5移除了0.2.4的全文/光标相等校验及永久阻塞。连续粘贴和手动复制共用串行通道：发布剪贴板后等50毫秒，发送完整⌘V按下/松开序列，再保留剪贴板350毫秒给目标处理；取消也会让已发按键走完保留期。状态显示“已发送”，不把投递当成系统完成回执；原目标变化后不再发送。
 
@@ -32,7 +32,7 @@
 
 ## 下载与安装
 
-从 [Releases](https://github.com/chenxuan520/input-defaults/releases) 下载最新版 `InputFlow-<version>-arm64.zip`（如 `InputFlow-0.2.6-arm64.zip`），解压得到 `InputFlow.app` 后拖入 `/Applications/`。
+从 [Releases](https://github.com/chenxuan520/input-defaults/releases) 下载最新版 `InputFlow-<version>-arm64.zip`（如 `InputFlow-0.2.7-arm64.zip`），解压得到 `InputFlow.app` 后拖入 `/Applications/`。
 
 1. **首次放行**：当前编译包面向 Apple Silicon（macOS 13+），使用 ad-hoc 签名，尚未进行 Apple 公证。首次打开若被系统拦截，可在“系统设置 → 隐私与安全性”中点击“仍要打开”，或在终端执行：
    ```bash
@@ -75,7 +75,7 @@ open 'build/artifacts.noindex/InputFlow.app' --args --settings
 ```bash
 xcrun swiftc Sources/VoiceSettings.swift Sources/Rules.swift Tests/RulesTests.swift -o build/rules-tests
 build/rules-tests
-xcrun swiftc Sources/VoiceDiagnostics.swift Sources/VoiceSettings.swift Sources/Rules.swift Sources/VolcengineASR.swift Tests/VoiceTests.swift -o build/voice-tests
+xcrun swiftc Sources/VoiceDiagnostics.swift Sources/VoiceSettings.swift Sources/Rules.swift Sources/VolcengineASR.swift Sources/PasteboardDelivery.swift Sources/TextInsertion.swift Tests/VoiceTests.swift -o build/voice-tests
 build/voice-tests
 xcrun swiftc Sources/InputSources.swift Tests/InputProbe.swift -o build/input-probe
 build/input-probe list
