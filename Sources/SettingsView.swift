@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var store: SettingsStore
+    @ObservedObject var voice: VoiceInput
 
     private func sourceOptions(selected: String) -> some View {
         Group {
@@ -16,11 +17,19 @@ struct SettingsView: View {
     }
 
     var body: some View {
+        TabView {
+            inputSettings.tabItem { Text("默认输入法") }
+            VoiceSettingsView(voice: voice).tabItem { Text("语音输入") }
+        }
+        .padding(12)
+    }
+
+    private var inputSettings: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Input Defaults").font(.title2.bold())
-                    Text("切换应用时，使用你配置的默认输入法。")
+                    Text("InputFlow · 语流").font(.title2.bold())
+                    Text("自动切换输入法，用语音输入文字。")
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -96,6 +105,6 @@ struct SettingsView: View {
         }
         .padding(24)
         .frame(minWidth: 600, minHeight: 480)
-        .onAppear { store.sources = InputSources.available() }
+        .onAppear { store.sources = InputSources.available(); voice.refreshPermissions() }
     }
 }

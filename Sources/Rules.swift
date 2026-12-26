@@ -12,6 +12,7 @@ struct Configuration: Codable, Equatable {
     var enabled = true
     var defaultSourceID = ""
     var rules: [AppRule] = []
+    var voice: VoiceSettings?
 
     func target(for bundleID: String, currentSourceID: String) -> String? {
         guard enabled else { return nil }
